@@ -1,0 +1,160 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Escola Dominical</title>
+    <link rel="stylesheet" href="./style/style.css">
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="#">Escola Dominical</a>
+            <button class="menu-toggle" aria-expanded="false" aria-controls="main-nav" type="button">Menu</button>
+            <nav id="main-nav" class="nav-menu">
+                <ul class="nav-list">
+                    <li><button class="nav-link" type="button" data-action="show-view" data-view="home">Home</button></li>
+
+                    <li class="dropdown">
+                        <button class="nav-link dropdown-toggle" type="button" data-action="toggle-dropdown" aria-expanded="false">Cadastros</button>
+                        <ul class="dropdown-menu">
+                            <li><button class="dropdown-item" type="button" data-action="show-form" data-form="alunos">Alunos</button></li>
+                            <li><button class="dropdown-item" type="button" data-action="show-form" data-form="professores">Professores</button></li>
+                            <li><button class="dropdown-item" type="button" data-action="show-form" data-form="cursos">Cursos</button></li>
+                        </ul>
+                    </li>
+
+                    <li class="dropdown">
+                        <button class="nav-link dropdown-toggle" type="button" data-action="toggle-dropdown" aria-expanded="false">Consultas</button>
+                        <ul class="dropdown-menu">
+                            <li><button class="dropdown-item" type="button" data-action="show-cards" data-query="alunos">Alunos</button></li>
+                            <li><button class="dropdown-item" type="button" data-action="show-cards" data-query="professores">Professores</button></li>
+                            <li><button class="dropdown-item" type="button" data-action="show-cards" data-query="cursos">Cursos</button></li>
+                            <li><button class="dropdown-item" type="button" data-action="show-cards" data-query="geral">Geral</button></li>
+                            <li><button class="dropdown-item" type="button" data-action="show-cards" data-query="maiores">Maiores de idade</button></li>
+                            <li><button class="dropdown-item" type="button" data-action="show-cards" data-query="menores">Menores de idade</button></li>
+                            <li><button class="dropdown-item" type="button" data-action="show-cards" data-query="todos-professores">Todos Professores</button></li>
+                            <li><button class="dropdown-item" type="button" data-action="show-cards" data-query="todos-alunos">Todos Alunos</button></li>
+                        </ul>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container main-content">
+        <section id="home" class="panel active-panel">
+            <div class="hero-card">
+                <div>
+                    <span class="eyebrow">Painel Escolar</span>
+                    <h1>Cadastro e consulta de alunos, professores e cursos</h1>
+                    <p>Use a navegação para registrar novas pessoas e cursos ou para consultar seu banco de dados rápido e visual.</p>
+                </div>
+                <div class="hero-actions">
+                    <button class="btn btn-primary" type="button" data-action="show-form" data-form="alunos">Cadastrar Aluno</button>
+                    <button class="btn btn-secondary" type="button" data-action="show-cards" data-query="geral">Ver Consultas</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="formularios" class="panel hidden">
+            <div class="section-header">
+                <div>
+                    <h2>Cadastros</h2>
+                    <p>Preencha os formulários abaixo para adicionar registros ao sistema.</p>
+                </div>
+                <div class="tabs" role="tablist" aria-label="Formulários de cadastro">
+                    <button class="tab-button active" type="button" data-action="show-form" data-form="alunos">Alunos</button>
+                    <button class="tab-button" type="button" data-action="show-form" data-form="professores">Professores</button>
+                    <button class="tab-button" type="button" data-action="show-form" data-form="cursos">Cursos</button>
+                </div>
+            </div>
+
+            <div class="form-panels">
+                <form id="form-alunos" class="form-panel" data-type="alunos">
+                    <h3>Cadastro de Aluno</h3>
+                    <div class="field-grid">
+                        <label for="inputName">Nome</label>
+                        <input id="inputName" name="inputName" type="text" placeholder="Nome do aluno" required>
+
+                        <label for="tinputAge">Idade</label>
+                        <input id="tinputAge" name="tinputAge" type="number" min="1" placeholder="00" required>
+
+                        <label for="inputEmail">E-mail</label>
+                        <input id="inputEmail" name="inputEmail" type="email" placeholder="email@exemplo.com" required>
+
+                        <label for="tinputPhone">Telefone</label>
+                        <input id="tinputPhone" name="tinputPhone" type="tel" placeholder="(00) 00000-0000" required>
+
+                        <label for="selectPeriodo">Período</label>
+                        <select id="selectPeriodo" name="selectPeriodo" required>
+                            <option value="m">Manhã</option>
+                            <option value="t">Tarde</option>
+                            <option value="n">Noite</option>
+                        </select>
+                    </div>
+                    <button class="btn btn-primary" type="submit">Cadastrar aluno</button>
+                </form>
+
+                <form id="form-professores" class="form-panel hidden" data-type="professores">
+                    <h3>Cadastro de Professor</h3>
+                    <div class="field-grid">
+                        <label for="inputNameProfessor">Nome</label>
+                        <input id="inputNameProfessor" name="inputNameProfessor" type="text" placeholder="Nome do professor" required>
+
+                        <label for="inputEmailProfessor">E-mail</label>
+                        <input id="inputEmailProfessor" name="inputEmailProfessor" type="email" placeholder="email@exemplo.com" required>
+
+                        <label for="inputPhoneProfessor">Telefone</label>
+                        <input id="inputPhoneProfessor" name="inputPhoneProfessor" type="tel" placeholder="(00) 00000-0000" required>
+                    </div>
+                    <button class="btn btn-primary" type="submit">Cadastrar professor</button>
+                </form>
+
+                <form id="form-cursos" class="form-panel hidden" data-type="cursos">
+                    <h3>Cadastro de Curso</h3>
+                    <div class="field-grid">
+                        <label for="inputCurso">Nome do Curso</label>
+                        <input id="inputCurso" name="inputCurso" type="text" placeholder="Nome do curso" required>
+
+                        <label for="inputEmailCurso">E-mail do coordenador</label>
+                        <input id="inputEmailCurso" name="inputEmailCurso" type="email" placeholder="email@exemplo.com" required>
+
+                        <label for="tinputPhoneCurso">Telefone do coordenador</label>
+                        <input id="tinputPhoneCurso" name="tinputPhoneCurso" type="tel" placeholder="(00) 00000-0000" required>
+
+                        <fieldset class="checkbox-group">
+                            <legend>Períodos disponíveis</legend>
+                            <label><input type="checkbox" name="periodoCurso" value="m" checked> Manhã</label>
+                            <label><input type="checkbox" name="periodoCurso" value="t"> Tarde</label>
+                            <label><input type="checkbox" name="periodoCurso" value="n"> Noite</label>
+                        </fieldset>
+
+                        <label for="textareaDescricao">Descrição</label>
+                        <textarea class="textarea" id="textareaDescricao" name="textareaDescricao" rows="4" placeholder="Descrição do curso"></textarea>
+                    </div>
+                    <button class="btn btn-primary" type="submit">Cadastrar curso</button>
+                </form>
+            </div>
+        </section>
+
+        <section id="mostraCards" class="panel hidden">
+            <div class="section-header">
+                <div>
+                    <h2>Consultas</h2>
+                    <p>Veja aqui os registros ativos. Você pode excluir registros individuais quando necessário.</p>
+                </div>
+                <button class="btn btn-secondary" type="button" data-action="show-view" data-view="home">Voltar ao início</button>
+            </div>
+            <div id="cards-grid" class="cards-grid" aria-live="polite"></div>
+        </section>
+    </main>
+
+    <div id="message" class="message hidden" aria-live="polite"></div>
+    <script src="./js/script.js"></script>
+</body>
+
+</html>
